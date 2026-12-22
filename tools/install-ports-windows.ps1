@@ -15,7 +15,8 @@ Write-Host "It does NOT install firmware or format the card."
 Write-Host ""
 
 $sdRoot = Read-Host "Introdu calea radacinii cardului SD (exemplu: E:\)"
-$sdRoot = $sdRoot.Trim().Trim('"').TrimEnd('\')
+$sdRoot = $sdRoot.Trim().Trim('"')
+$sdRoot = [System.IO.Path]::GetFullPath($sdRoot)
 
 if (-not (Test-Path -LiteralPath $sdRoot -PathType Container)) {
     throw "Calea nu exista: $sdRoot"
@@ -25,6 +26,16 @@ $romsPath = Join-Path $sdRoot "roms"
 if (-not (Test-Path -LiteralPath $romsPath -PathType Container)) {
     Write-Warning "Nu gasesc directorul roms. Verifica daca ai selectat cardul TreeFrogUI corect."
     $answer = Read-Host "Continui oricum? Scrie DA pentru confirmare"
+    if ($answer -ne "DA") {
+        Write-Host "Operatie anulata."
+        exit 0
+    }
+}
+
+$existingPorts = Join-Path $romsPath "ports"
+if (Test-Path -LiteralPath $existingPorts -PathType Container) {
+    Write-Warning "Exista deja roms\ports. Fisierele cu acelasi nume pot fi inlocuite."
+    $answer = Read-Host "Continui si permit inlocuirea fisierelor existente? Scrie DA"
     if ($answer -ne "DA") {
         Write-Host "Operatie anulata."
         exit 0
@@ -75,6 +86,14 @@ try {
 
         if (-not (Test-Path -LiteralPath $zipPath) -or (Get-Item -LiteralPath $zipPath).Length -lt 1024) {
             throw "Arhiva descarcata pare incompleta: $($asset.name)"
+        }
+
+        if ($asset.digest -and $asset.digest -match '^sha256:(.+)$') {
+            $expectedHash = $Matches[1].ToLowerInvariant()
+            $actualHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actualHash -ne $expectedHash) {
+                throw "Verificarea SHA-256 a esuat pentru $($asset.name). Arhiva nu va fi extrasa."
+            }
         }
 
         Write-Host "Extrag in $sdRoot ..."
