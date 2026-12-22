@@ -9,7 +9,8 @@ Acest repository organizează catalogul, instrucțiunile pentru cardul SD și un
 1. [Instalarea porturilor pe cardul SD](INSTALL-SD.md)
 2. [Catalogul complet de 48 de porturi](CATALOG.md)
 3. [Selecția de jocuri 3D](JOCURI-3D.md)
-4. [Instalator automat pentru Windows](tools/install-ports-windows.ps1)
+4. [GTA 2 prin emulatorul PlayStation 1](GTA2-PS1.md)
+5. [Instalator automat pentru Windows](tools/install-ports-windows.ps1)
 
 ## Descărcări oficiale
 
@@ -21,6 +22,7 @@ Acest repository organizează catalogul, instrucțiunile pentru cardul SD și un
 
 - **Standalone:** portul și fișierele necesare sunt în arhivă; nu trebuie să furnizezi date suplimentare de joc.
 - **Requiring game data:** arhiva conține portul, dar trebuie să adaugi separat fișierele cerute dintr-o copie legală a jocului.
+- **PlayStation 1:** jocurile PS1, precum GTA 2, se adaugă separat în folderul emulatorului și nu fac parte din Ports Collection. Vezi [ghidul GTA 2](GTA2-PS1.md).
 
 ## Atenție înainte de copiere
 
