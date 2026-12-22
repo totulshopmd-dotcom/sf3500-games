@@ -78,3 +78,11 @@ Acestea sunt cele mai potrivite de verificat primele dacă urmărești jocuri cu
 - **Minecraft PE** – port separat; consultă ghidul oficial pentru structura exactă a fișierelor. [Ghid](https://github.com/tzubertowski/TreeFrogUI_PortsCollection/blob/main/docs/setup/mcpe.md)
 
 Pentru performanță, nu presupune că toate jocurile 3D vor rula fluent. În special Quake II este descris de autorul portului ca solicitant pentru SF3500. Începe cu jocurile standalone și testează fiecare separat.
+
+
+## 4. Jocuri prin alte sisteme emulatoare
+
+Catalogul de 48 de porturi nu include toate jocurile care pot fi pornite în TreeFrogUI. De exemplu, TreeFrogUI include suport PlayStation 1 prin PCSX4ALL. **GTA 2 pentru PlayStation 1** se adaugă separat în `roms/ps1/`, cu un BIOS PS1 valid în `cubegm/bios/`; nu se instalează din arhivele Ports Collection.
+
+- [Ghid GTA 2 pe SF3500](GTA2-PS1.md)
+- [Ghidul oficial TreeFrogUI pentru PlayStation 1](https://github.com/tzubertowski/TreeFrogUI/blob/main/docs/cores/ps1.md)
